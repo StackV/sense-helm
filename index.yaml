@@ -1,0 +1,182 @@
+apiVersion: v1
+entries:
+  sense-commons:
+    - apiVersion: v2
+      appVersion: 1.0.0
+      created: "2025-09-18T16:14:25.13196-04:00"
+      description: Commons library adopted from legacy archives.
+      digest: b7506afc114b6d155d4da2620b7ded84666f856683fc611f1b5805b085b5e89f
+      name: sense-commons
+      type: library
+      urls:
+        - sense-commons-1.0.0.tgz
+      version: 1.0.0
+  sense-keycloak:
+    - apiVersion: v2
+      appVersion: 26.6.1
+      created: "2026-11-18T08:34:10.780262-05:00"
+      dependencies:
+        - condition: keycloakx.enabled
+          name: keycloakx
+          repository: https://codecentric.github.io/helm-charts
+          version: 7.1.11
+        - condition: postgresql.enabled
+          name: postgresql
+          repository: https://charts.bitnami.com/bitnami
+          version: 18.6.1
+        - name: sense-commons
+          repository: https://stackv.github.io/sense-helm/
+          version: 1.x.x
+      description: Keycloak pre-configured for the SENSE Orchestrator.
+      digest: d58cb8a657d1ab93ab60878c94f0148f3253c6eeb397b8a065e1f3828d0cc8d9
+      icon: https://www.keycloak.org/resources/images/icon.svg
+      name: sense-keycloak
+      urls:
+        - sense-keycloak-1.0.2.tgz
+      version: 1.0.2
+    - apiVersion: v2
+      appVersion: 26.6.1
+      created: "2026-07-24T12:52:12.801486-04:00"
+      dependencies:
+        - condition: keycloakx.enabled
+          name: keycloakx
+          repository: https://codecentric.github.io/helm-charts
+          version: 7.1.11
+        - condition: postgresql.enabled
+          name: postgresql
+          repository: https://charts.bitnami.com/bitnami
+          version: 18.6.1
+        - name: sense-commons
+          repository: https://stackv.github.io/sense-helm/
+          version: 1.x.x
+      description: Keycloak pre-configured for the SENSE Orchestrator.
+      digest: 74b1ed0ae7f924b2adcf9f3cf3f9b81ec22a4a3bd78ae0af2453f62bd330a899
+      icon: https://www.keycloak.org/resources/images/icon.svg
+      name: sense-keycloak
+      urls:
+        - sense-keycloak-1.0.1.tgz
+      version: 1.0.1
+    - apiVersion: v2
+      appVersion: 26.6.1
+      created: "2026-04-25T14:56:19.710972-04:00"
+      dependencies:
+        - condition: keycloakx.enabled
+          name: keycloakx
+          repository: https://codecentric.github.io/helm-charts
+          version: 7.1.11
+        - condition: postgresql.enabled
+          name: postgresql
+          repository: https://charts.bitnami.com/bitnami
+          version: 18.6.1
+        - name: sense-commons
+          repository: https://stackv.github.io/sense-helm/
+          version: 1.x.x
+      description: Keycloak pre-configured for the SENSE Orchestrator.
+      digest: 998a45cfeb96451aaf015dcaf5ee13a2c3b7f802dc67169765638d47f9b2e34a
+      icon: https://www.keycloak.org/resources/images/icon.svg
+      name: sense-keycloak
+      urls:
+        - sense-keycloak-1.0.0.tgz
+      version: 1.0.0
+  sense-orchestrator:
+    - apiVersion: v2
+      appVersion: "26.09"
+      created: "2026-11-18T08:34:52.441994-05:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: c3c7709198b4b222ebfa1b836a75a34fb4a6118de8ce4b0370978a6e84fce3c3
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-2.2.1.tgz
+      version: 2.2.1
+    - apiVersion: v2
+      appVersion: "26.09"
+      created: "2026-10-09T07:25:47.067903-04:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: e5731fadf8715a215c2aa70a2564f50579d1455da6d0a23da0cb557825894034
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-2.2.0.tgz
+      version: 2.2.0
+    - apiVersion: v2
+      appVersion: "26.08"
+      created: "2026-07-27T12:06:46.793031-04:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: ae1204b36ebacaeae13e92e6e5b6288592452fa308c1d2bf76ba0e23a7fe6461
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-2.0.0.tgz
+      version: 2.0.0
+    - apiVersion: v2
+      appVersion: "26.03"
+      created: "2026-04-21T09:20:44.179334-04:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: 1c936258f55d6f878ea8d15c19c5299e10c0a14eb5500d17f17c009391223400
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-1.15.0.tgz
+      version: 1.15.0
+    - apiVersion: v2
+      appVersion: "26.03"
+      created: "2026-04-21T08:50:26.670608-04:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: e38d4417bcb674f5744590a7422bcf9e376ffa631e28764cbc23e6227c9f3ebe
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-1.14.11.tgz
+      version: 1.14.11
+    - apiVersion: v2
+      appVersion: release-r2025.1.1
+      created: "2025-12-11T15:31:21.421857-05:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: 5006b7b736ef48c404584c18bfbdbfeb7fd907a88486e2e0e6179047a21e1728
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-1.14.10.tgz
+      version: 1.14.10
+    - apiVersion: v2
+      appVersion: release-r2025.1.1
+      created: "2025-12-11T15:29:13.50809-05:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: 8339d18543ffa52215bcb561c8e13ec19e61aec9ff447cf7bc9c6facaabdc0be
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-1.14.9.tgz
+      version: 1.14.9
+    - apiVersion: v2
+      appVersion: release-r2025.1.1
+      created: "2025-12-08T10:35:42.003283-05:00"
+      description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web portal package).
+      digest: be64b9460f3a823fe68525277f45b89a27182192fa82210e64c980f925c0c524
+      keywords:
+        - orchestrator
+      name: sense-orchestrator
+      urls:
+        - sense-orchestrator-1.14.8.tgz
+      version: 1.14.8
+  sense-portal:
+    - apiVersion: v2
+      appVersion: dev
+      created: "2026-09-25T08:08:51.027746-04:00"
+      description: Helm chart for the standalone SENSE Portal (SENSE-P), served apart from the orchestrator.
+      digest: e4690421090c6cb975eb6db7e16b7b7d4f88f1b774f904ea804d58722f1e4d61
+      keywords:
+        - portal
+      name: sense-portal
+      urls:
+        - sense-portal-0.2.0.tgz
+      version: 0.2.0
+generated: "2026-11-18T08:34:52.656757-05:00"
