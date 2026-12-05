@@ -21,3 +21,16 @@
 .idea/
 *.tmproj
 .vscode/
+# Local-only material: never package secrets, dumps or site overrides
+bin/dumps/
+override-*.yaml
+cred.yml
+cred.yaml
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.sql
+*.sql.gz

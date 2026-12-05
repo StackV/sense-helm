@@ -1,0 +1,7 @@
+# Local secret scanning: `gitleaks git --log-opts=--all .`
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Empty PKCS#12 keystore placeholder (no keys or certificates)"
+paths = ['''^orchestrator/templates/blank-keystore\.yaml$''']
