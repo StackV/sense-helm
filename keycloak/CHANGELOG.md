@@ -3,6 +3,13 @@
 This file documents all notable changes to StackV's pre-configured Keycloak Helm Chart. The release numbering
 uses [semantic versioning](http://semver.org).
 
+## 1.0.3
+
+- Exclude realm dumps, site overrides, keystores and other local credential files from the packaged chart via
+  `.helmignore`.
+- Rewrite the README for the 1.x chart and correct the `values.yaml` parameter annotations, so `updateReadme.sh`
+  generates the parameter tables again.
+
 ## 1.0.2
 
 - Allows setting `JDK_JAVA_OPTIONS` for low-level configuration adjustments, such as mitigating Java4Shell

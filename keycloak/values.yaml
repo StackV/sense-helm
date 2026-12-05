@@ -5,7 +5,7 @@
 ##
 #
 global:
-  ## @param global.domain The host domain. Can be used for the Ingress hostname such as `keycloak.{{ .Values.global.domain }}`
+  ## @param global.domain The host domain, used for the default Ingress hostnames such as `auth.{{ .Values.global.domain }}`.
   domain: example.es.net
   #
   security:
@@ -37,35 +37,43 @@ postgresql:
   image:
     ## @param postgresql.image.digest Pinned digest for the PostgreSQL image. Overrides the subchart's floating `latest` tag.
     digest: sha256:db2312d9b243afa8c3b3f5496e478d17d0dff9791d06f3b93b9567abd86ae92f
-  ## @param postgresql.auth.database The cluster init database name.
   auth:
+    ## @param postgresql.auth.database The cluster init database name.
     database: keycloak
+    ## @param postgresql.auth.username The database user created for Keycloak.
     username: keycloak
     ## @param postgresql.auth.existingSecret Secret used to initialize the postgres user passwords.
     ## Override-required: this is a placeholder. keycloakx reads the same secret via
-    ## `keycloakx.database.postgres.existingSecret` without templating, so the two cannot be
+    ## `keycloakx.database.existingSecret` without templating, so the two cannot be
     ## defaulted per release and must be kept equal by hand. `bin/create_secrets.sh` creates
-    ## `{{ .Release.Name }}-psql-auth`; override both to that name (see the override-* examples).
+    ## `{{ .Release.Name }}-psql-auth`; override both to that name.
     existingSecret: keycloak-psql-auth
     secretKeys:
+      ## @param postgresql.auth.secretKeys.adminPasswordKey Key in `existingSecret` holding the postgres superuser password.
       adminPasswordKey: admin-password
+      ## @param postgresql.auth.secretKeys.userPasswordKey Key in `existingSecret` holding the Keycloak database user password.
       userPasswordKey: password
-  ## @param postgresql.primary.persistence.storageClass PVC storage class for the PSQL persistence.
   primary:
     persistence:
+      ## @param postgresql.primary.persistence.enabled Whether to persist the PostgreSQL data in a PVC.
       enabled: true
+      ## @param postgresql.primary.persistence.storageClass PVC storage class for the PSQL persistence.
       storageClass: local-path
+      ## @param postgresql.primary.persistence.existingClaim Use an existing PVC instead of creating one.
       existingClaim: ""
-    ## @param postgresql.primary.startupProbe Startup probe configuration
+    ## @param postgresql.primary.startupProbe.enabled Whether to enable the PostgreSQL startup probe.
     startupProbe:
       enabled: true
-    ## @param postgresql.primary.livenessProbe Liveness probe configuration
+    ## @param postgresql.primary.livenessProbe.enabled Whether to enable the PostgreSQL liveness probe.
     livenessProbe:
       enabled: true
-    ## @param postgresql.primary.readinessProbe Readiness probe configuration
+    ## @param postgresql.primary.readinessProbe.enabled Whether to enable the PostgreSQL readiness probe.
     readinessProbe:
       enabled: true
-    ## @param postgresql.primary.resources Resource requests and limits
+    ## @param postgresql.primary.resources.requests.cpu PostgreSQL CPU request.
+    ## @param postgresql.primary.resources.requests.memory PostgreSQL memory request.
+    ## @param postgresql.primary.resources.limits.cpu PostgreSQL CPU limit.
+    ## @param postgresql.primary.resources.limits.memory PostgreSQL memory limit.
     resources:
       requests:
         cpu: 300m
@@ -84,10 +92,12 @@ postgresql:
 ##
 #
 keycloakx:
+  ## @param keycloakx.enabled Whether to enable the Keycloak deployment.
   enabled: true
   image:
+    ## @param keycloakx.image.repository Keycloak image repository. The default SENSE image is private and includes the `StackV` realm.
     repository: quay.io/virnao/sense-keycloak
-    # Overrides the Keycloak image tag whose default is the chart appVersion
+    ## @param keycloakx.image.tag Keycloak image tag. Overrides the subchart default, the chart appVersion.
     tag: next
     ## @skip keycloakx.image.pullPolicy
     pullPolicy: Always
@@ -99,39 +109,43 @@ keycloakx:
     enabled: false
 
   dbchecker:
+    ## @param keycloakx.dbchecker.enabled Whether to wait for the database before starting Keycloak.
     enabled: true
   http:
+    ## @param keycloakx.http.relativePath Keycloak HTTP relative path. The ingress routes assume `/`.
     relativePath: "/"
 
   database:
-    ## @skip keycloakx.database.postgres
+    ## @skip keycloakx.database.vendor
     vendor: postgres
-    ## @param keycloakx.database.postgres.hostname Database address.
+    ## @param keycloakx.database.hostname Database address.
     ## Override-required: this is a placeholder. It must equal the postgres Service name, which
     ## defaults to `{{ .Release.Name }}-postgresql`. keycloakx consumes this value without
     ## templating, so it cannot be defaulted per release -- override it per deployment (the
     ## default `keycloak-postgresql` only resolves when the release is literally named `keycloak`).
     hostname: keycloak-postgresql
-    ## @param keycloakx.database.postgres.port Database port.
+    ## @param keycloakx.database.port Database port.
     port: 5432
-    ## @param keycloakx.database.postgres.database Database name.
+    ## @param keycloakx.database.database Database name.
     database: keycloak
-    ## @param keycloakx.database.postgres.user Database user.
+    ## @param keycloakx.database.user Database user.
     user: keycloak
-    ## @param keycloakx.database.postgres.password Database password.
+    ## @param keycloakx.database.existingSecret Secret holding the database user password.
     ## Override-required: must equal `postgresql.auth.existingSecret` above. See the note there.
     existingSecret: keycloak-psql-auth
+    ## @param keycloakx.database.existingSecretKey Key in `existingSecret` holding the database user password.
     existingSecretKey: password
 
   ## @param keycloakx.existingAuthSecret Name of an existing secret holding the bootstrap admin credentials (key `admin-password`).
   ## Optional. If unset, defaults to `{{ .Release.Name }}-auth`.
   existingAuthSecret:
+  ## @param keycloakx.command Keycloak container command.
   command:
     - "/opt/keycloak/bin/kc.sh"
     - "--verbose"
     - "start"
     - "--hostname-strict=false"
-  ## @param keycloakx.extraEnv
+  ## @skip keycloakx.extraEnv Environment variables, rendered as a template: bootstrap admin, proxy headers and JVM options. See the README.
   extraEnv: |
     - name: KC_BOOTSTRAP_ADMIN_USERNAME
       value: tempadmin
@@ -149,11 +163,15 @@ keycloakx:
     - name: JDK_JAVA_OPTIONS
       value: "-XX:-UseBASE64Intrinsics"
 
-  ## @param keycloakx.args
+  ## @param keycloakx.args Keycloak start arguments. `--import-realm` creates the realm only when it does not exist yet.
   args:
     - "--import-realm"
     - "--features=preview,admin-fine-grained-authz:v1,scripts:v1"
 
+  ## @param keycloakx.resources.requests.cpu Keycloak CPU request.
+  ## @param keycloakx.resources.requests.memory Keycloak memory request.
+  ## @param keycloakx.resources.limits.cpu Keycloak CPU limit.
+  ## @param keycloakx.resources.limits.memory Keycloak memory limit.
   resources:
     requests:
       cpu: "500m"
@@ -173,7 +191,7 @@ ingress:
   className: traefik
   ## @param ingress.annotations A dict of additional annotations, such as cert-manager Issuers.
   annotations: { }
-  ## @param ingress.hostname The hostname for the main and unfiltered admin endpoint. Can be templated.
+  ## @param ingress.adminHostname The hostname for the main and unfiltered admin endpoint. Can be templated.
   adminHostname: keycloak-admin.{{ .Values.global.domain }}
   ## @param ingress.authHostname The hostname for the limited auth endpoint, used by the Orchestrator. Can be templated.
   authHostname: auth.{{ .Values.global.domain }}
@@ -183,7 +201,7 @@ ingress:
 issuer:
   ## @param issuer.enabled Whether to enable the integrated cert-manager Issuer.
   enabled: false
-  ## @param issuer.name Overrride for the Issuer name.
+  ## @param issuer.name Override for the Issuer name.
   name:
   ## @param issuer.email Email metadata for the Issuer.
   email: example@gmail.com
