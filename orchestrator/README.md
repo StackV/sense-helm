@@ -1,7 +1,8 @@
 # SENSE Orchestrator
 
 This chart installs the SENSE Orchestrator on a K8s cluster alongside an embedded MySQL server. For more detailed
-instructions of how this chart can be used, visit https://stackv.github.io/sense-docs/docs/installation/kubernetes.
+instructions of how this chart can be used,
+visit https://stackv.github.io/sense-docs/operator-guide/installation/kubernetes/.
 
 ## Upgrading to 2.2.0
 
