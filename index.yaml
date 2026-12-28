@@ -211,6 +211,18 @@ entries:
     version: 1.14.8
   sense-portal:
   - apiVersion: v2
+    appVersion: 26.12.0
+    created: "2026-12-28T08:49:41.671892-05:00"
+    description: Helm chart for the standalone SENSE Portal (SENSE-P), served apart
+      from the orchestrator.
+    digest: 416f7d7411aabc131c84c6bfd71cce05d65d6c7ca2683aa3ffab31cb1c3a7ebc
+    keywords:
+    - portal
+    name: sense-portal
+    urls:
+    - sense-portal-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
     appVersion: dev
     created: "2026-09-25T08:08:51.027746-04:00"
     description: Helm chart for the standalone SENSE Portal (SENSE-P), served apart
@@ -222,4 +234,4 @@ entries:
     urls:
     - sense-portal-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-28T08:49:27.721222-05:00"
+generated: "2026-12-28T08:49:41.671998-05:00"
