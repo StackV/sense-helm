@@ -3,6 +3,11 @@
 This file documents all notable changes to StackV's pre-configured Keycloak Helm Chart. The release numbering
 uses [semantic versioning](http://semver.org).
 
+## 1.0.4
+
+- Update to Keycloak 26.8.4, and pin the default image tag to `26` instead of the floating `next` tag, which was
+  still on 26.6.2.
+
 ## 1.0.3
 
 - Exclude realm dumps, site overrides, keystores and other local credential files from the packaged chart via

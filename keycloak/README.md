@@ -13,8 +13,9 @@ https://stackv.github.io/sense-docs/operator-guide/installation/kubernetes/.
 
 The default image, `quay.io/virnao/sense-keycloak`, is a private SENSE build that contains the login theme and the
 `StackV` realm export. Pulling it requires registry credentials: create a pull secret and list it in
-`keycloakx.imagePullSecrets`. The default tag, `next`, floats and is pulled on every start; set `keycloakx.image.tag`
-to a fixed tag for reproducible deployments.
+`keycloakx.imagePullSecrets`. The default tag matches the chart's `appVersion`. Set `keycloakx.image.tag` to run a
+different
+Keycloak version.
 
 The chart starts Keycloak with `--import-realm`, which creates `StackV` from `/opt/keycloak/data/import` only when the
 realm does not exist in the database yet. Later starts ignore the import file, so changes to the realm must be made in
@@ -179,7 +180,7 @@ chart directory outside `bin/dumps/`, which `.helmignore` excludes from packages
 |----------------------------------------|------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
 | `keycloakx.enabled`                    | Whether to enable the Keycloak deployment.                                                     | `true`                                                                           |
 | `keycloakx.image.repository`           | Keycloak image repository. The default SENSE image is private and includes the `StackV` realm. | `quay.io/virnao/sense-keycloak`                                                  |
-| `keycloakx.image.tag`                  | Keycloak image tag. Overrides the subchart default, the chart appVersion.                      | `next`                                                                           |
+| `keycloakx.image.tag`                  | Keycloak image tag. Overrides the subchart default, the chart appVersion.                      | `"26"`                                                                           |
 | `keycloakx.imagePullSecrets`           | Image pull secrets for the Keycloak deployment.                                                | `[]`                                                                             |
 | `keycloakx.dbchecker.enabled`          | Whether to wait for the database before starting Keycloak.                                     | `true`                                                                           |
 | `keycloakx.http.relativePath`          | Keycloak HTTP relative path. The ingress routes assume `/`.                                    | `/`                                                                              |

@@ -98,7 +98,7 @@ keycloakx:
     ## @param keycloakx.image.repository Keycloak image repository. The default SENSE image is private and includes the `StackV` realm.
     repository: quay.io/virnao/sense-keycloak
     ## @param keycloakx.image.tag Keycloak image tag. Overrides the subchart default, the chart appVersion.
-    tag: next
+    tag: "26"
     ## @skip keycloakx.image.pullPolicy
     pullPolicy: Always
   ## @param keycloakx.imagePullSecrets Image pull secrets for the Keycloak deployment.
