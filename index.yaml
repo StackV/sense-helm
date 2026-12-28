@@ -102,6 +102,18 @@ entries:
     version: 1.0.0
   sense-orchestrator:
   - apiVersion: v2
+    appVersion: 26.12.0
+    created: "2026-12-28T08:49:27.525199-05:00"
+    description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web
+      portal package).
+    digest: c9fbccd16e0a8385d3b76d6f55fdf01862eb6f133bb3bed2f07474c029aa6852
+    keywords:
+    - orchestrator
+    name: sense-orchestrator
+    urls:
+    - sense-orchestrator-2.3.0.tgz
+    version: 2.3.0
+  - apiVersion: v2
     appVersion: "26.09"
     created: "2026-11-18T08:34:52.441994-05:00"
     description: Helm chart for the SENSE-O app stack (SENSE orchestrator and web
@@ -210,4 +222,4 @@ entries:
     urls:
     - sense-portal-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-28T08:49:14.222568-05:00"
+generated: "2026-12-28T08:49:27.721222-05:00"
