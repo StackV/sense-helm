@@ -35,6 +35,10 @@ image:
 auth:
   ## @param auth.clientSecret The secret containing the Keycloak connection details.
   clientSecret: sense-auth-cred
+  ## @param auth.realm Keycloak realm. The orchestrator defaults to `StackV` if unset.
+  realm:
+  ## @param auth.portalClient Public Keycloak client that portal users sign in with. The orchestrator defaults to `Portal` if unset.
+  portalClient:
 init:
   migration:
     ## @param init.migration.enabled Whether to enable the automatic Flyway DB migration container.
@@ -123,6 +127,9 @@ credStore:
   ## @param credStore.masterKey Key name of the credential store master key, found in `.global.credSecret`. Must be a base64-encoded 32-byte key, generate with `openssl rand -base64 32`.
   ## Optional: if the key is absent, the orchestrator runs with its credential store disabled. Losing or changing this key makes every stored credential unrecoverable.
   masterKey: cred-master-key
+  ## @param credStore.previousKeys Key name of the previous credential store master keys, found in `.global.credSecret`. A comma-separated list of `<version>:<base64>` entries.
+  ## Optional: only needed while rotating the master key.
+  previousKeys: cred-master-key-previous
 #
 probes:
   startup:

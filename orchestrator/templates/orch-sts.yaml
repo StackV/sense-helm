@@ -120,6 +120,14 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.auth.clientSecret }}
                   key: client-secret
+            {{- with .Values.auth.realm }}
+            - name: KC_REALM
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.auth.portalClient }}
+            - name: KC_PORTAL_CLIENT
+              value: {{ . | quote }}
+            {{- end }}
             - name: NO_SERVER_KEYSTORE
               value: "true"
             - name: DB_HOST
@@ -149,6 +157,12 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.global.credSecret }}
                   key: {{ .Values.credStore.masterKey }}
+                  optional: true
+            - name: SENSE_CRED_KEY_PREVIOUS
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.global.credSecret }}
+                  key: {{ .Values.credStore.previousKeys }}
                   optional: true
             - name: MAIL_PORT
               value: "{{.Values.mail.port}}"

@@ -23,7 +23,7 @@ image:
   ## @param image.repository Standalone portal image.
   repository: quay.io/virnao/sense-portal
   ## @param image.tag Image tag to pull. Defaults to the chart's `appVersion` if unset.
-  tag: dev
+  tag:
   ## @param image.pullPolicy Portal image pull policy.
   pullPolicy: Always
   ## @param image.pullSecrets Secrets for private docker registry access.

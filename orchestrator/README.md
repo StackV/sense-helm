@@ -4,6 +4,11 @@ This chart installs the SENSE Orchestrator on a K8s cluster alongside an embedde
 instructions of how this chart can be used,
 visit https://stackv.github.io/sense-docs/operator-guide/installation/kubernetes/.
 
+## Upgrading to 2.3.0
+
+Chart 2.3.0 moves the orchestrator to SENSE-O 26.12.0. The migration container runs six forward-only database migrations
+on upgrade from 26.09, so back up the database first.
+
 ## Upgrading to 2.2.0
 
 Chart 2.2.0 passes the credential store master key to the orchestrator as `SENSE_CRED_KEY`. The key is optional, but
@@ -42,11 +47,26 @@ change the defaults.
   here, namely passwords for the database, client TLS and SMTP, and the optional credential store master key
   (`cred-master-key`). Without the master key, the credential store is disabled. It must be a base64-encoded 32-byte key
   (`openssl rand -base64 32`), kept stable across upgrades and backed up: losing or changing it makes every stored
-  credential unrecoverable.
+  credential unrecoverable. See [Rotating the credential store master key](#rotating-the-credential-store-master-key)
+  to replace it.
 - `.Values.auth.clientSecret` (Default `sense-auth-cred`): The Keycloak connection details are stored here, required for
   securing the application and API.
 - `.Values.tls.keystoreSecret` (Default `sense-keystores`): The orchestrator uses a JKS keystore to enable client-based
   TLS for supported RMs. These are stored in binary data at the `client.keystore` key.
+
+### Rotating the credential store master key
+
+A master key can carry a version, written as `<version>:<base64>`. A key without one is version 1. To rotate from
+version 1 to version 2:
+
+1. In the `global.credSecret` secret, set `cred-master-key` to `2:` followed by a new key from
+   `openssl rand -base64 32`, and set `cred-master-key-previous` to `1:` followed by the old key. Separate multiple
+   previous keys with commas.
+2. Restart the orchestrator pod to load the new values.
+3. As a system administrator, open the Credentials admin card in the portal and check that it shows the new version and
+   the previous key as `LOADED`. Then click **Re-encrypt under current key**.
+4. Once no stored credentials remain on the old version, remove `cred-master-key-previous` from the secret and restart
+   the pod again. Keep a copy of the old key for as long as you keep database backups that need it.
 
 ### Initial archive seeding
 
@@ -138,6 +158,8 @@ using the orchestrator.
 | `image.tag`                               | Image tag to pull. Defaults to the chart's `appVersion` if unset.                                                                             | `nil`                               |
 | `image.pullSecrets`                       | Secrets for any private docker registry access.                                                                                               | `[]`                                |
 | `auth.clientSecret`                       | The secret containing the Keycloak connection details.                                                                                        | `sense-auth-cred`                   |
+| `auth.realm`                              | Keycloak realm. The orchestrator defaults to `StackV` if unset.                                                                               | `nil`                               |
+| `auth.portalClient`                       | Public Keycloak client that portal users sign in with. The orchestrator defaults to `Portal` if unset.                                        | `nil`                               |
 | `init.migration.enabled`                  | Whether to enable the automatic Flyway DB migration container.                                                                                | `true`                              |
 | `init.migration.repository`               | Flyway DB migration tooling image.                                                                                                            | `quay.io/virnao/sense-db-migration` |
 | `init.migration.tag`                      | An explicit override for the migration tooling tag.                                                                                           | `nil`                               |
@@ -166,6 +188,7 @@ using the orchestrator.
 | `tls.passwordKey`                         | Key of the password for the orchestrator keystore files, found in `.global.credSecret`.                                                       | `tls-password`                      |
 | `tls.keystoreSecret`                      | Name of Kubernetes secret for the orchestrator keystore files. If unset, the chart will automatically create a secret with an empty keystore. | `nil`                               |
 | `credStore.masterKey`                     | Key name of the credential store master key, found in `.global.credSecret`. Must be a base64-encoded 32-byte key.                             | `cred-master-key`                   |
+| `credStore.previousKeys`                  | Key name of the previous credential store master keys, found in `.global.credSecret`. Only needed while rotating.                             | `cred-master-key-previous`          |
 | `probes.startup.enabled`                  | Whether to enable the default Orchestrator startup probe.                                                                                     | `true`                              |
 | `probes.startup.custom`                   | A custom override for the Orchestrator startup probe.                                                                                         | `{}`                                |
 | `probes.liveness.enabled`                 | Whether to enable the default Orchestrator liveness probe.                                                                                    | `true`                              |

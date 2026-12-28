@@ -3,6 +3,19 @@
 This file documents all notable changes to StackV's main Orchestrator Helm Chart. The release numbering
 uses [semantic versioning](http://semver.org).
 
+## 2.3.0
+
+- Update the default orchestrator and database migration images to SENSE-O 26.12.0. The migration container runs six
+  forward-only database migrations on upgrade from 26.09, so back up the database first.
+- Add `auth.realm` and `auth.portalClient`, passed to the orchestrator as `KC_REALM` and `KC_PORTAL_CLIENT`. Leave them
+  unset to keep the default `StackV` realm and `Portal` client.
+- Add `credStore.previousKeys`, passed to the orchestrator as `SENSE_CRED_KEY_PREVIOUS` from the optional
+  `cred-master-key-previous` key of `global.credSecret`. Use it to rotate the credential store master key.
+
+## 2.2.2
+
+- Exclude local secrets, keystores, database dumps and site overrides from the published chart package.
+
 ## 2.2.1
 
 - Add `java.options`, passed to the orchestrator container as `JDK_JAVA_OPTIONS`. This allows us to set a default
